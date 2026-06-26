@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}PlaceIQ{% endblock %} — AI Career Guidance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-brain"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">PlaceIQ</span>
+        <span class="brand-sub">AI Career Guidance</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint=='dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+      </a>
+      <a href="{{ url_for('profile') }}" class="nav-item {% if request.endpoint=='profile' %}active{% endif %}">
+        <i class="fa-solid fa-user-circle"></i><span>My Profile</span>
+      </a>
+      <a href="{{ url_for('predict') }}" class="nav-item {% if request.endpoint=='predict' %}active{% endif %}">
+        <i class="fa-solid fa-wand-magic-sparkles"></i><span>Predict</span>
+      </a>
+      <div class="nav-section-label">Career Tools</div>
+      <a href="{{ url_for('skill_gap') }}" class="nav-item {% if request.endpoint=='skill_gap' %}active{% endif %}">
+        <i class="fa-solid fa-chart-simple"></i><span>Skill Gap</span>
+      </a>
+      <a href="{{ url_for('roadmap') }}" class="nav-item {% if request.endpoint=='roadmap' %}active{% endif %}">
+        <i class="fa-solid fa-road"></i><span>Career Roadmap</span>
+      </a>
+      <a href="{{ url_for('interview_prep') }}" class="nav-item {% if request.endpoint=='interview_prep' %}active{% endif %}">
+        <i class="fa-solid fa-person-chalkboard"></i><span>Interview Prep</span>
+      </a>
+      <div class="nav-section-label">Analytics</div>
+      <a href="{{ url_for('analysis') }}" class="nav-item {% if request.endpoint=='analysis' %}active{% endif %}">
+        <i class="fa-solid fa-chart-line"></i><span>Analytics</span>
+      </a>
+      <a href="{{ url_for('companies') }}" class="nav-item {% if request.endpoint=='companies' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i><span>Companies</span>
+      </a>
+      <a href="{{ url_for('resume') }}" class="nav-item {% if request.endpoint in ['resume','resume_analysis'] %}active{% endif %}">
+        <i class="fa-solid fa-file-arrow-up"></i><span>Resume ATS</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar">{{ (session.get('profile',{}).get('name','U') or 'U')[0].upper() }}</div>
+        <div class="user-info">
+          <span class="user-name">{{ session.get('profile',{}).get('name','Guest') or 'Guest' }}</span>
+          <span class="user-role">{{ session.get('profile',{}).get('branch','Student') or 'Student' }}</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="topbar-title">{% block page_title %}PlaceIQ{% endblock %}</div>
+    <div class="topbar-actions">
+      <a href="{{ url_for('predict') }}" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-bolt"></i> Predict Now
+      </a>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for cat, msg in messages %}
+          <div class="flash flash-{{ cat }}">
+            <i class="fa-solid {% if cat=='success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"></i>
+            {{ msg }}
+            <button onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

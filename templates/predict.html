@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Predict{% endblock %}
+{% block page_title %}ML Prediction{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Placement Predictor</h2>
+    <p class="sub">Enter your scores to get ML-powered company recommendations</p>
+  </div>
+</div>
+
+<div class="predict-layout">
+  <!-- Input Form -->
+  <div class="card predict-form-card">
+    <div class="card-header"><h3><i class="fa-solid fa-sliders"></i> Your Academic Profile</h3></div>
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('predict') }}" id="predictForm">
+
+        <div class="field">
+          <label>CGPA <span class="badge-tag">Most Important</span></label>
+          <div class="range-field">
+            <input type="range" name="cgpa" id="cgpa" min="6" max="10" step="0.01"
+                   value="{{ profile.get('cgpa',7.5) }}" oninput="syncNum('cgpa','cgpaNum')">
+            <input type="number" id="cgpaNum" min="6" max="10" step="0.01"
+                   value="{{ profile.get('cgpa',7.5) }}" oninput="syncRange('cgpaNum','cgpa')" class="num-input">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Coding Score <span class="hint">(0 – 100)</span></label>
+          <div class="range-field">
+            <input type="range" name="coding" id="coding" min="0" max="100"
+                   value="{{ profile.get('coding',60) }}" oninput="syncNum('coding','codingNum')">
+            <input type="number" id="codingNum" min="0" max="100"
+                   value="{{ profile.get('coding',60) }}" oninput="syncRange('codingNum','coding')" class="num-input">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Communication Score <span class="hint">(0 – 100)</span></label>
+          <div class="range-field">
+            <input type="range" name="comm" id="comm" min="0" max="100"
+                   value="{{ profile.get('comm',60) }}" oninput="syncNum('comm','commNum')">
+            <input type="number" id="commNum" min="0" max="100"
+                   value="{{ profile.get('comm',60) }}" oninput="syncRange('commNum','comm')" class="num-input">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Internships</label>
+            <input type="number" name="internships" min="0" max="10"
+                   value="{{ profile.get('internships',0) }}" class="compact-input">
+          </div>
+          <div class="field">
+            <label>Projects</label>
+            <input type="number" name="projects" min="0" max="20"
+                   value="{{ profile.get('projects',2) }}" class="compact-input">
+          </div>
+          <div class="field">
+            <label>Certifications</label>
+            <input type="number" name="certs" min="0" max="20"
+                   value="{{ profile.get('certs',2) }}" class="compact-input">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full mt-4">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Placement
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="predict-side">
+    <div class="card tips-card">
+      <div class="card-header"><h3><i class="fa-solid fa-lightbulb"></i> Tips</h3></div>
+      <div class="card-body">
+        <div class="tip-item">
+          <div class="tip-icon" style="color:var(--purple)"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <strong>CGPA matters most</strong>
+            <p>A CGPA above 7.5 significantly widens your eligible company pool.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon" style="color:var(--blue)"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <strong>Boost your coding score</strong>
+            <p>Most product companies require 70+ coding score for shortlisting.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon" style="color:var(--green)"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <strong>Internships add weight</strong>
+            <p>Even 1 internship significantly improves your placement odds.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon" style="color:var(--orange)"><i class="fa-solid fa-certificate"></i></div>
+          <div>
+            <strong>Certifications help</strong>
+            <p>Cloud and coding certifications signal commitment to technical growth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header"><h3><i class="fa-solid fa-info-circle"></i> Model Info</h3></div>
+      <div class="card-body">
+        <div class="model-info-item"><span>Algorithm</span><span class="badge-info">Gradient Boosting</span></div>
+        <div class="model-info-item"><span>Training Size</span><span>275 records</span></div>
+        <div class="model-info-item"><span>Companies</span><span>22 classes</span></div>
+        <div class="model-info-item"><span>Features</span><span>6 academic</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function syncNum(rangeId, numId){document.getElementById(numId).value=document.getElementById(rangeId).value;}
+function syncRange(numId, rangeId){document.getElementById(rangeId).value=document.getElementById(numId).value;}
+</script>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Welcome back, {{ session.get('profile',{}).get('name','Student') or 'Student' }} 👋</h2>
+    <p class="sub">Your AI-powered placement command center</p>
+  </div>
+  <a href="{{ url_for('predict') }}" class="btn btn-primary">
+    <i class="fa-solid fa-bolt"></i> Run Prediction
+  </a>
+</div>
+
+<!-- Stats row -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+    <div class="stat-val">{{ score or '—' }}</div>
+    <div class="stat-label">Readiness Score</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6;"><i class="fa-solid fa-building"></i></div>
+    <div class="stat-val">{{ results|length if results else '—' }}</div>
+    <div class="stat-label">ML Predictions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(34,197,94,0.15);color:#22c55e;"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div class="stat-val">{{ session.get('profile',{}).get('cgpa','—') }}</div>
+    <div class="stat-label">CGPA</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(245,158,11,0.15);color:#f59e0b;"><i class="fa-solid fa-code"></i></div>
+    <div class="stat-val">{{ session.get('profile',{}).get('coding','—') }}</div>
+    <div class="stat-label">Coding Score</div>
+  </div>
+</div>
+
+{% if score %}
+<!-- Readiness meter -->
+<div class="card mt-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-gauge-high"></i> Placement Readiness Meter</h3>
+  </div>
+  <div class="card-body">
+    <div style="display:flex;align-items:center;gap:1.5rem;">
+      <div style="flex:1;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;">
+          <span style="color:#94a3b8;">Overall Readiness</span>
+          <span style="color:#fff;font-weight:700;">{{ score }}/100</span>
+        </div>
+        <div class="match-bar-bg" style="height:14px;">
+          <div class="match-bar-fill" style="width:{{ score }}%;background:{% if score>=80 %}#22c55e{% elif score>=60 %}#f59e0b{% else %}#ef4444{% endif %};"></div>
+        </div>
+      </div>
+      <div class="sb-grade {% if score >= 80 %}grade-ex{% elif score >= 65 %}grade-good{% elif score >= 40 %}grade-mod{% else %}grade-low{% endif %}" style="white-space:nowrap;">
+        {% if score >= 80 %}🟢 Excellent{% elif score >= 65 %}🟡 Good{% elif score >= 40 %}🟠 Moderate{% else %}🔴 Needs Work{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% if results %}
+<div class="card mt-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-ranking-star"></i> Latest ML Predictions</h3>
+  </div>
+  <div class="card-body">
+    <div class="results-grid">
+      {% for r in results[:3] %}
+        <div class="result-card {% if loop.first %}result-top{% endif %}">
+          {% if loop.first %}<div class="rc-crown"><i class="fa-solid fa-crown"></i> Top Pick</div>{% endif %}
+          <div class="rc-rank">#{{ loop.index }}</div>
+          <div class="rc-company">{{ r.company }}</div>
+          <div class="rc-bar-wrap"><div class="rc-bar" style="width:{{ [r.probability*3,100]|min }}%"></div></div>
+          <div class="rc-pct">{{ r.probability }}%</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Feature cards grid -->
+<h3 style="color:#e2e8f0;margin:2rem 0 1rem;font-size:1rem;font-weight:600;">Career Tools</h3>
+<div class="feature-grid">
+  <a href="{{ url_for('predict') }}" class="feature-card">
+    <div class="fc-icon" style="color:#6366f1;"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+    <div class="fc-title">Placement Predict</div>
+    <div class="fc-desc">ML-powered placement probability with top company predictions</div>
+  </a>
+  <a href="{{ url_for('skill_gap') }}" class="feature-card">
+    <div class="fc-icon" style="color:#22c55e;"><i class="fa-solid fa-chart-simple"></i></div>
+    <div class="fc-title">Skill Gap Analysis</div>
+    <div class="fc-desc">Compare your skills against industry requirements for any role</div>
+  </a>
+  <a href="{{ url_for('roadmap') }}" class="feature-card">
+    <div class="fc-icon" style="color:#f59e0b;"><i class="fa-solid fa-road"></i></div>
+    <div class="fc-title">Career Roadmap</div>
+    <div class="fc-desc">Personalized month-by-month action plan to reach your goal role</div>
+  </a>
+  <a href="{{ url_for('interview_prep') }}" class="feature-card">
+    <div class="fc-icon" style="color:#3b82f6;"><i class="fa-solid fa-person-chalkboard"></i></div>
+    <div class="fc-title">Interview Prep</div>
+    <div class="fc-desc">Practice HR, Aptitude, and Technical interview questions</div>
+  </a>
+  <a href="{{ url_for('resume') }}" class="feature-card">
+    <div class="fc-icon" style="color:#ec4899;"><i class="fa-solid fa-file-lines"></i></div>
+    <div class="fc-title">Resume ATS Score</div>
+    <div class="fc-desc">Get your resume scored against ATS standards with improvement tips</div>
+  </a>
+  <a href="{{ url_for('companies') }}" class="feature-card">
+    <div class="fc-icon" style="color:#a78bfa;"><i class="fa-solid fa-building"></i></div>
+    <div class="fc-title">Company Explorer</div>
+    <div class="fc-desc">Browse companies, check eligibility and get interview preparation tips</div>
+  </a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Animate bar on load
+setTimeout(()=>{
+  document.querySelectorAll('.match-bar-fill').forEach(b=>{
+    b.style.transition='width 1.2s ease';
+  });
+},100);
+</script>
+{% endblock %}

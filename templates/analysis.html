@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block page_title %}Analytics{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Placement Analytics</h2>
+    <p class="sub">Insights from {{ total_students }} student placement records</p>
+  </div>
+</div>
+
+<!-- Stats row -->
+<div class="kpi-grid">
+  <div class="kpi-card kpi-purple">
+    <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+    <div class="kpi-body"><div class="kpi-label">Total Students</div><div class="kpi-value">{{ total_students }}</div></div>
+  </div>
+  <div class="kpi-card kpi-blue">
+    <div class="kpi-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div class="kpi-body"><div class="kpi-label">Avg CGPA</div><div class="kpi-value">{{ avg_cgpa }}</div></div>
+  </div>
+  <div class="kpi-card kpi-green">
+    <div class="kpi-icon"><i class="fa-solid fa-code"></i></div>
+    <div class="kpi-body"><div class="kpi-label">Avg Coding Score</div><div class="kpi-value">{{ avg_coding }}</div></div>
+  </div>
+  <div class="kpi-card kpi-orange">
+    <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+    <div class="kpi-body"><div class="kpi-label">Avg Package (LPA)</div><div class="kpi-value">{{ avg_package }}</div></div>
+  </div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="charts-grid mt-4">
+  <div class="card">
+    <div class="card-header"><h3><i class="fa-solid fa-chart-pie"></i> Company-wise Placements</h3></div>
+    <div class="card-body chart-body"><canvas id="companyChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3><i class="fa-solid fa-chart-bar"></i> CGPA Distribution</h3></div>
+    <div class="card-body chart-body"><canvas id="cgpaChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Charts Row 2 -->
+<div class="charts-grid mt-4">
+  <div class="card">
+    <div class="card-header"><h3><i class="fa-solid fa-sack-dollar"></i> Avg Package by Company (Top 10)</h3></div>
+    <div class="card-body chart-body"><canvas id="pkgChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3><i class="fa-solid fa-brain"></i> Feature Importance</h3></div>
+    <div class="card-body chart-body"><canvas id="fiChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Coding Distribution -->
+<div class="card mt-4">
+  <div class="card-header"><h3><i class="fa-solid fa-code"></i> Coding Score Distribution</h3></div>
+  <div class="card-body" style="height:220px"><canvas id="codingChart"></canvas></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const CHART_DEFAULTS = {
+  color: '#94a3b8',
+  gridColor: 'rgba(255,255,255,0.05)',
+  tooltipBg: '#1e293b'
+};
+
+Chart.defaults.color = CHART_DEFAULTS.color;
+
+const palette = ['#6366f1','#3b82f6','#22c55e','#f59e0b','#ec4899',
+                 '#14b8a6','#f97316','#a855f7','#06b6d4','#84cc16'];
+
+function baseScales(){
+  return {
+    x: { grid:{ color:CHART_DEFAULTS.gridColor }, ticks:{ color:'#94a3b8' } },
+    y: { grid:{ color:CHART_DEFAULTS.gridColor }, ticks:{ color:'#94a3b8' } }
+  };
+}
+
+/* Company distribution doughnut */
+const cdData = {{ company_dist|safe }};
+new Chart(document.getElementById('companyChart'),{
+  type:'doughnut',
+  data:{
+    labels: Object.keys(cdData),
+    datasets:[{ data: Object.values(cdData), backgroundColor: palette, borderWidth:2, borderColor:'#0f172a' }]
+  },
+  options:{ plugins:{ legend:{ position:'right', labels:{ color:'#94a3b8', padding:12, font:{size:11} } } } }
+});
+
+/* CGPA bar */
+const cgData = {{ cgpa_dist|safe }};
+new Chart(document.getElementById('cgpaChart'),{
+  type:'bar',
+  data:{
+    labels: Object.keys(cgData),
+    datasets:[{ label:'Students', data: Object.values(cgData),
+      backgroundColor:'#6366f1', borderRadius:6, borderSkipped:false }]
+  },
+  options:{ plugins:{ legend:{display:false} }, scales: baseScales() }
+});
+
+/* Package by company */
+const pkData = {{ pkg_by_company|safe }};
+new Chart(document.getElementById('pkgChart'),{
+  type:'bar',
+  data:{
+    labels: Object.keys(pkData),
+    datasets:[{ label:'Avg LPA', data: Object.values(pkData),
+      backgroundColor: palette, borderRadius:6, borderSkipped:false }]
+  },
+  options:{
+    indexAxis:'y',
+    plugins:{ legend:{display:false} },
+    scales: baseScales()
+  }
+});
+
+/* Feature importance */
+const fiData = {{ feature_importance|safe }};
+const fiSorted = Object.entries(fiData).sort((a,b)=>b[1]-a[1]);
+new Chart(document.getElementById('fiChart'),{
+  type:'bar',
+  data:{
+    labels: fiSorted.map(d=>d[0].replace('_',' ')),
+    datasets:[{ label:'Importance', data: fiSorted.map(d=>(d[1]*100).toFixed(1)),
+      backgroundColor: palette, borderRadius:6, borderSkipped:false }]
+  },
+  options:{
+    plugins:{ legend:{display:false} },
+    scales:{ ...baseScales(), y:{ ...baseScales().y, ticks:{ ...baseScales().y.ticks, callback: v=>v+'%' } } }
+  }
+});
+
+/* Coding distribution */
+const coData = {{ coding_dist|safe }};
+new Chart(document.getElementById('codingChart'),{
+  type:'line',
+  data:{
+    labels: Object.keys(coData),
+    datasets:[{ label:'Students', data: Object.values(coData),
+      borderColor:'#22c55e', backgroundColor:'rgba(34,197,94,0.1)',
+      fill:true, tension:0.4, pointRadius:3 }]
+  },
+  options:{ plugins:{ legend:{display:false} }, scales: baseScales() }
+});
+</script>
+{% endblock %}

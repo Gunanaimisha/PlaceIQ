@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Career Roadmap{% endblock %}
+{% block page_title %}Career Roadmap{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Career Roadmap</h2>
+    <p class="sub">Your personalized month-by-month action plan</p>
+  </div>
+</div>
+
+<!-- Role selector -->
+<div class="card mb-4">
+  <div class="card-body" style="padding:1rem 1.5rem;">
+    <form method="GET" action="{{ url_for('roadmap') }}" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <label style="color:#94a3b8;font-size:.9rem;">Target Role:</label>
+      <select name="role" onchange="this.form.submit()" class="form-select" style="max-width:280px;">
+        {% for r in roles %}
+          <option value="{{ r }}" {% if r == target_role %}selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+</div>
+
+<!-- Score & target -->
+<div class="score-banner mb-4">
+  <div class="sb-left">
+    <div class="sb-label">Current Readiness Score</div>
+    <div class="sb-score">{{ score }}<span>/100</span></div>
+    <div class="sb-grade {% if score >= 80 %}grade-ex{% elif score >= 65 %}grade-good{% elif score >= 40 %}grade-mod{% else %}grade-low{% endif %}">
+      {% if score >= 80 %}Excellent{% elif score >= 65 %}Good{% elif score >= 40 %}Moderate{% else %}Needs Work{% endif %}
+    </div>
+  </div>
+  <div class="sb-right">
+    <div class="sb-stat"><i class="fa-solid fa-bullseye"></i> Target Role: <strong>{{ target_role }}</strong></div>
+    <div class="sb-stat"><i class="fa-solid fa-calendar"></i> Duration: <strong>{{ months|length }} months</strong></div>
+    <div class="sb-stat"><i class="fa-solid fa-flag-checkered"></i> Goal: <strong>Get Placed!</strong></div>
+  </div>
+</div>
+
+<!-- Timeline -->
+<div class="roadmap-timeline">
+  {% for m in months %}
+  <div class="rm-step">
+    <div class="rm-dot {% if loop.first %}rm-dot-active{% endif %}">
+      <span>{{ m.month }}</span>
+    </div>
+    <div class="rm-card">
+      <div class="rm-month-label">Month {{ m.month }}</div>
+      <div class="rm-title">{{ m.title }}</div>
+      <ul class="rm-tasks">
+        {% for task in m.tasks %}
+        <li><i class="fa-solid fa-circle-dot"></i> {{ task }}</li>
+        {% endfor %}
+      </ul>
+      <div class="rm-goal"><i class="fa-solid fa-flag"></i> Goal: {{ m.goal }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if weaknesses %}
+<div class="card mt-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-triangle-exclamation"></i> Focus Areas to Fix First</h3>
+  </div>
+  <div class="card-body">
+    <div class="weakness-grid">
+      {% for w in weaknesses %}
+      <div class="weakness-card sev-{{ w.severity }}">
+        <div class="wc-header">
+          <i class="fa-solid {% if w.severity=='high' %}fa-circle-xmark{% elif w.severity=='medium' %}fa-circle-exclamation{% else %}fa-circle-info{% endif %}"></i>
+          <span class="wc-factor">{{ w.factor }}</span>
+          <span class="wc-badge sev-badge-{{ w.severity }}">{{ w.severity|title }}</span>
+        </div>
+        <div class="wc-msg">{{ w.msg }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="cta-row mt-4">
+  <a href="{{ url_for('skill_gap', role=target_role) }}" class="btn btn-primary">
+    <i class="fa-solid fa-chart-simple"></i> Skill Gap for {{ target_role }}
+  </a>
+  <a href="{{ url_for('interview_prep') }}" class="btn btn-outline">
+    <i class="fa-solid fa-person-chalkboard"></i> Interview Prep
+  </a>
+</div>
+{% endblock %}

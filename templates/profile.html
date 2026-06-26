@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>My Profile</h2>
+    <p class="sub">Your academic and personal details</p>
+  </div>
+</div>
+
+<form method="POST" action="{{ url_for('profile') }}">
+  <div class="form-grid">
+
+    <!-- Personal Info -->
+    <div class="card form-section">
+      <div class="card-header"><h3><i class="fa-solid fa-id-card"></i> Personal Information</h3></div>
+      <div class="card-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="e.g. Arun Kumar"
+                   value="{{ profile.get('name','') }}" required>
+          </div>
+          <div class="field">
+            <label>Roll Number</label>
+            <input type="text" name="roll" placeholder="e.g. 20A31A0501"
+                   value="{{ profile.get('roll','') }}">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Branch</label>
+            <input type="text" name="branch" placeholder="e.g. CSE"
+                   value="{{ profile.get('branch','') }}">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@example.com"
+                   value="{{ profile.get('email','') }}">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Phone</label>
+            <input type="text" name="phone" placeholder="+91 9876543210"
+                   value="{{ profile.get('phone','') }}">
+          </div>
+          <div class="field">
+            <label>LinkedIn URL</label>
+            <input type="url" name="linkedin" placeholder="https://linkedin.com/in/..."
+                   value="{{ profile.get('linkedin','') }}">
+          </div>
+        </div>
+        <div class="field">
+          <label>GitHub URL</label>
+          <input type="url" name="github" placeholder="https://github.com/..."
+                 value="{{ profile.get('github','') }}">
+        </div>
+        <div class="field">
+          <label>Skills (comma-separated)</label>
+          <input type="text" name="skills" placeholder="Java, Python, React, SQL..."
+                 value="{{ profile.get('skills','') }}">
+        </div>
+      </div>
+    </div>
+
+    <!-- Academic Info -->
+    <div class="card form-section">
+      <div class="card-header"><h3><i class="fa-solid fa-graduation-cap"></i> Academic Details</h3></div>
+      <div class="card-body">
+        <div class="field">
+          <label>CGPA <span class="hint">(6.0 – 10.0)</span></label>
+          <div class="range-field">
+            <input type="range" name="cgpa" id="cgpa" min="6" max="10" step="0.01"
+                   value="{{ profile.get('cgpa',7.5) }}" oninput="syncNum('cgpa','cgpaNum')">
+            <input type="number" id="cgpaNum" min="6" max="10" step="0.01"
+                   value="{{ profile.get('cgpa',7.5) }}" oninput="syncRange('cgpaNum','cgpa')" class="num-input">
+          </div>
+        </div>
+        <div class="field">
+          <label>Coding Score <span class="hint">(0 – 100)</span></label>
+          <div class="range-field">
+            <input type="range" name="coding" id="coding" min="0" max="100"
+                   value="{{ profile.get('coding',50) }}" oninput="syncNum('coding','codingNum')">
+            <input type="number" id="codingNum" min="0" max="100"
+                   value="{{ profile.get('coding',50) }}" oninput="syncRange('codingNum','coding')" class="num-input">
+          </div>
+        </div>
+        <div class="field">
+          <label>Communication Score <span class="hint">(0 – 100)</span></label>
+          <div class="range-field">
+            <input type="range" name="comm" id="comm" min="0" max="100"
+                   value="{{ profile.get('comm',50) }}" oninput="syncNum('comm','commNum')">
+            <input type="number" id="commNum" min="0" max="100"
+                   value="{{ profile.get('comm',50) }}" oninput="syncRange('commNum','comm')" class="num-input">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Internships</label>
+            <input type="number" name="internships" min="0" max="10"
+                   value="{{ profile.get('internships',0) }}" placeholder="0">
+          </div>
+          <div class="field">
+            <label>Projects</label>
+            <input type="number" name="projects" min="0" max="20"
+                   value="{{ profile.get('projects',0) }}" placeholder="0">
+          </div>
+          <div class="field">
+            <label>Certifications</label>
+            <input type="number" name="certs" min="0" max="20"
+                   value="{{ profile.get('certs',0) }}" placeholder="0">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.form-grid -->
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary btn-lg">
+      <i class="fa-solid fa-floppy-disk"></i> Save & Continue to Predict
+    </button>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-lg">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function syncNum(rangeId, numId) {
+  document.getElementById(numId).value = document.getElementById(rangeId).value;
+}
+function syncRange(numId, rangeId) {
+  document.getElementById(rangeId).value = document.getElementById(numId).value;
+}
+</script>
+{% endblock %}

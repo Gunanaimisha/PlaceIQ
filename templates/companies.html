@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Companies{% endblock %}
+{% block page_title %}Company Explorer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Company Explorer</h2>
+    <p class="sub">Explore companies, eligibility & interview tips</p>
+  </div>
+</div>
+
+<!-- Company search & select -->
+<div class="card mb-4">
+  <div class="card-body" style="padding:1rem 1.5rem;">
+    <form method="GET" action="{{ url_for('companies') }}" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <label style="color:#94a3b8;font-size:.9rem;white-space:nowrap;">Select Company:</label>
+      <select name="company" onchange="this.form.submit()" class="form-select" style="max-width:320px;">
+        <option value="">-- Choose a company --</option>
+        {% for c in companies %}
+        <option value="{{ c.Company }}" {% if c.Company == selected %}selected{% endif %}>{{ c.Company }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+</div>
+
+{% if company_detail %}
+<!-- Company detail card -->
+<div class="card mb-4" style="border:1px solid rgba(99,102,241,0.4);">
+  <div class="card-header" style="background:rgba(99,102,241,0.1);">
+    <h3><i class="fa-solid fa-building"></i> {{ company_detail.name }}</h3>
+    <span class="tag">{{ company_detail.category }}</span>
+  </div>
+  <div class="card-body">
+    <div class="company-detail-grid">
+      <div class="cd-item"><span class="cd-label">Role</span><span class="cd-val">{{ company_detail.role }}</span></div>
+      <div class="cd-item"><span class="cd-label">Track</span><span class="cd-val">{{ company_detail.track }}</span></div>
+      <div class="cd-item"><span class="cd-label">Package</span><span class="cd-val pkg-cell">{{ company_detail.package }}</span></div>
+      <div class="cd-item"><span class="cd-label">Min CGPA</span><span class="cd-val">{{ company_detail.min_cgpa }}</span></div>
+      <div class="cd-item"><span class="cd-label">Difficulty</span><span class="cd-val"><span class="diff-badge diff-{{ company_detail.difficulty|lower|replace(' ','') }}">{{ company_detail.difficulty }}</span></span></div>
+      <div class="cd-item"><span class="cd-label">Interview Rounds</span><span class="cd-val">{{ company_detail.rounds }}</span></div>
+    </div>
+
+    <div class="mt-3">
+      <div class="cd-label mb-1">Core Skills Required</div>
+      <div class="skill-gap-visual">
+        {% for skill in company_detail.core_skills.split(',') %}
+        <div class="sgv-item sgv-have"><i class="fa-solid fa-circle-check"></i> {{ skill.strip() }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if company_detail.preferred_skills and company_detail.preferred_skills != 'nan' %}
+    <div class="mt-3">
+      <div class="cd-label mb-1">Preferred Skills (Bonus)</div>
+      <div class="skill-gap-visual">
+        {% for skill in company_detail.preferred_skills.split(',') %}
+        <div class="sgv-item" style="background:rgba(245,158,11,0.1);border-color:#f59e0b;color:#f59e0b;">
+          <i class="fa-solid fa-star"></i> {{ skill.strip() }}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="mt-3">
+      <div class="cd-label mb-1">Interview Rounds</div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+        {% for round in company_detail.rounds.split(',') %}
+        <span class="tag">{{ loop.index }}. {{ round.strip() }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="prep-tips mt-3">
+      <div class="cd-label mb-1"><i class="fa-solid fa-lightbulb"></i> Preparation Tips for {{ company_detail.name }}</div>
+      <ul style="color:#94a3b8;padding-left:1.2rem;line-height:1.9;">
+        <li>Practice {{ company_detail.core_skills.split(',')[0].strip() }} fundamentals and problem-solving.</li>
+        <li>Revise OS, DBMS, and Networking concepts for technical rounds.</li>
+        <li>Prepare your introduction and project explanations clearly.</li>
+        <li>Solve at least 50 aptitude problems before appearing for {{ company_detail.name }}.</li>
+        <li>Research {{ company_detail.name }}'s products, services, and recent news.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Full table -->
+<div class="card">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-table"></i> All Companies</h3>
+    <span class="badge-count">{{ companies|length }} companies</span>
+  </div>
+  <div class="card-body">
+    <div class="table-wrap">
+      <table class="data-table" id="compTable">
+        <thead>
+          <tr><th>Company</th><th>Category</th><th>Role</th><th>Package</th><th>Min CGPA</th><th>Difficulty</th><th>Detail</th></tr>
+        </thead>
+        <tbody>
+          {% for c in companies %}
+          <tr>
+            <td><strong>{{ c.Company }}</strong></td>
+            <td><span class="tag">{{ c['Company Category'] }}</span></td>
+            <td>{{ c['Fresher Role Name'] }}</td>
+            <td class="pkg-cell">{{ c['Package Range'] }}</td>
+            <td>{{ c['Minimum CGPA'] }}</td>
+            <td><span class="diff-badge diff-{{ c['Hiring Difficulty']|lower|replace(' ','') }}">{{ c['Hiring Difficulty'] }}</span></td>
+            <td><a href="{{ url_for('companies', company=c.Company) }}" class="btn btn-outline btn-sm">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

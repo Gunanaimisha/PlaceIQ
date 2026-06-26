@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Interview Preparation{% endblock %}
+{% block page_title %}Interview Preparation{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Interview Preparation</h2>
+    <p class="sub">Practice HR, Aptitude & Technical questions</p>
+  </div>
+</div>
+
+<!-- Topic tabs -->
+<div class="topic-tabs mb-4">
+  <a href="{{ url_for('interview_prep', topic='hr') }}" class="topic-tab {% if topic=='hr' %}active{% endif %}">
+    <i class="fa-solid fa-comments"></i> HR Questions
+  </a>
+  <a href="{{ url_for('interview_prep', topic='aptitude') }}" class="topic-tab {% if topic=='aptitude' %}active{% endif %}">
+    <i class="fa-solid fa-brain"></i> Aptitude
+  </a>
+  <a href="{{ url_for('interview_prep', topic='technical') }}" class="topic-tab {% if topic=='technical' %}active{% endif %}">
+    <i class="fa-solid fa-code"></i> Technical MCQs
+  </a>
+</div>
+
+{% if topic == 'hr' %}
+<!-- HR Questions -->
+<div class="card">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-comments"></i> HR Interview Questions</h3>
+    <span class="badge-info">Practice answering these out loud</span>
+  </div>
+  <div class="card-body">
+    <div class="qa-list">
+      {% for q in questions %}
+      <div class="qa-item" onclick="this.classList.toggle('qa-open')">
+        <div class="qa-q">
+          <span class="qa-num">Q{{ loop.index }}</span>
+          <span>{{ q }}</span>
+          <i class="fa-solid fa-chevron-down qa-arrow"></i>
+        </div>
+        <div class="qa-tip">
+          <i class="fa-solid fa-lightbulb"></i>
+          <strong>Tip:</strong> Use the STAR method (Situation, Task, Action, Result) for behavioral questions. Keep your answer concise — 1 to 2 minutes.
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% elif topic == 'aptitude' %}
+<!-- Aptitude Questions -->
+<div class="card">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-brain"></i> Aptitude Practice Questions</h3>
+    <span class="badge-info">Click a question to reveal the answer</span>
+  </div>
+  <div class="card-body">
+    <div class="qa-list">
+      {% for q in questions %}
+      <div class="qa-item" onclick="this.classList.toggle('qa-open')">
+        <div class="qa-q">
+          <span class="qa-num">Q{{ loop.index }}</span>
+          <span>{{ q.q }}</span>
+          <i class="fa-solid fa-chevron-down qa-arrow"></i>
+        </div>
+        <div class="qa-tip">
+          <div><i class="fa-solid fa-check-circle" style="color:#22c55e;"></i> <strong>Answer:</strong> {{ q.a }}</div>
+          <div style="margin-top:.4rem;"><i class="fa-solid fa-lightbulb"></i> <strong>Explanation:</strong> {{ q.exp }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% elif topic == 'technical' %}
+<!-- Technical Questions -->
+<div class="topic-tabs mb-4" style="flex-wrap:wrap;">
+  {% for tech, qs in questions.items() %}
+  <a href="{{ url_for('interview_prep', topic='technical') }}#{{ tech }}" class="topic-tab" style="font-size:.8rem;">{{ tech }}</a>
+  {% endfor %}
+</div>
+{% for tech, qs in questions.items() %}
+<div class="card mb-4" id="{{ tech }}">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-code"></i> {{ tech }} Questions</h3>
+  </div>
+  <div class="card-body">
+    <div class="qa-list">
+      {% for q in qs %}
+      <div class="qa-item">
+        <div class="qa-q">
+          <span class="qa-num">Q{{ loop.index }}</span>
+          <span>{{ q }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="cta-row mt-4">
+  <a href="{{ url_for('roadmap') }}" class="btn btn-primary">
+    <i class="fa-solid fa-road"></i> View Roadmap
+  </a>
+  <a href="{{ url_for('skill_gap') }}" class="btn btn-outline">
+    <i class="fa-solid fa-chart-simple"></i> Skill Gap
+  </a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Smooth scroll to anchor on technical page
+if(window.location.hash){
+  const el = document.querySelector(window.location.hash);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+{% endblock %}

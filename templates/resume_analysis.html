@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Resume ATS Analysis{% endblock %}
+{% block page_title %}Resume ATS Analysis{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Resume ATS Score Report</h2>
+    <p class="sub">Detailed analysis of your resume against ATS standards</p>
+  </div>
+  <a href="{{ url_for('resume') }}" class="btn btn-outline">
+    <i class="fa-solid fa-arrow-left"></i> Back
+  </a>
+</div>
+
+<!-- Score overview -->
+<div class="stats-row mb-4">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(99,102,241,0.15);color:#6366f1;"><i class="fa-solid fa-star"></i></div>
+    <div class="stat-val">{{ result.score }}<small>/100</small></div>
+    <div class="stat-label">ATS Score</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6;"><i class="fa-solid fa-key"></i></div>
+    <div class="stat-val">{{ result.ats_hit_rate }}<small>%</small></div>
+    <div class="stat-label">Keyword Match</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(34,197,94,0.15);color:#22c55e;"><i class="fa-solid fa-align-left"></i></div>
+    <div class="stat-val">{{ result.word_count }}</div>
+    <div class="stat-label">Word Count</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(245,158,11,0.15);color:#f59e0b;"><i class="fa-solid fa-medal"></i></div>
+    <div class="stat-val">{{ result.grade }}</div>
+    <div class="stat-label">Grade</div>
+  </div>
+</div>
+
+<!-- ATS score bar -->
+<div class="card mb-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-gauge-high"></i> ATS Score Breakdown</h3>
+  </div>
+  <div class="card-body">
+    <div style="margin-bottom:1.2rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+        <span style="color:#94a3b8;">Overall ATS Score</span>
+        <span style="color:#fff;font-weight:600;">{{ result.score }}/100</span>
+      </div>
+      <div class="match-bar-bg">
+        <div class="match-bar-fill" style="width:{{ result.score }}%;background:{% if result.score>=80 %}#22c55e{% elif result.score>=60 %}#f59e0b{% else %}#ef4444{% endif %};transition:width 1s ease;"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.2rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+        <span style="color:#94a3b8;">ATS Keyword Density</span>
+        <span style="color:#fff;font-weight:600;">{{ result.ats_hit_rate }}%</span>
+      </div>
+      <div class="match-bar-bg">
+        <div class="match-bar-fill" style="width:{{ result.ats_hit_rate }}%;background:#3b82f6;"></div>
+      </div>
+    </div>
+
+    {% if result.found_keywords %}
+    <div class="skill-gap-visual mt-3">
+      {% for kw in result.found_keywords %}
+      <div class="sgv-item sgv-have"><i class="fa-solid fa-circle-check"></i> {{ kw }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Issues & Suggestions -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;" class="mb-4">
+  <div class="card">
+    <div class="card-header">
+      <h3><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> Issues Found</h3>
+      <span class="badge-count">{{ result.drawbacks|length }}</span>
+    </div>
+    <div class="card-body">
+      {% if result.drawbacks %}
+        <ul class="check-list">
+          {% for d in result.drawbacks %}
+          <li class="cl-bad"><i class="fa-solid fa-circle-xmark"></i> {{ d }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color:#22c55e;"><i class="fa-solid fa-party-horn"></i> No major issues found!</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <h3><i class="fa-solid fa-lightbulb" style="color:#f59e0b;"></i> Suggestions</h3>
+    </div>
+    <div class="card-body">
+      {% if result.suggestions %}
+        <ul class="check-list">
+          {% for s in result.suggestions %}
+          <li class="cl-tip"><i class="fa-solid fa-circle-chevron-right"></i> {{ s }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color:#22c55e;">Your resume looks great!</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if result.found_actions %}
+<div class="card mb-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-bolt"></i> Action Words Detected</h3>
+  </div>
+  <div class="card-body">
+    <div class="skill-gap-visual">
+      {% for a in result.found_actions %}
+      <div class="sgv-item sgv-have"><i class="fa-solid fa-circle-check"></i> {{ a|title }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="cta-row mt-4">
+  <a href="{{ url_for('resume') }}" class="btn btn-primary">
+    <i class="fa-solid fa-arrow-up-from-bracket"></i> Upload New Resume
+  </a>
+  <a href="{{ url_for('skill_gap') }}" class="btn btn-outline">
+    <i class="fa-solid fa-chart-simple"></i> Skill Gap Analysis
+  </a>
+</div>
+{% endblock %}

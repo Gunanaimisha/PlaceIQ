@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block page_title %}Prediction Results{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Your Prediction Results</h2>
+    <p class="sub">AI-powered analysis of your placement profile</p>
+  </div>
+  <a href="{{ url_for('predict') }}" class="btn btn-outline">
+    <i class="fa-solid fa-rotate-left"></i> Re-predict
+  </a>
+</div>
+
+<!-- Score banner -->
+<div class="score-banner">
+  <div class="sb-left">
+    <div class="sb-label">Placement Readiness Score</div>
+    <div class="sb-score">{{ score }}<span>/100</span></div>
+    <div class="sb-grade {% if score >= 80 %}grade-ex{% elif score >= 65 %}grade-good{% elif score >= 40 %}grade-mod{% else %}grade-low{% endif %}">
+      {% if score >= 80 %}Excellent{% elif score >= 65 %}Good{% elif score >= 40 %}Moderate{% else %}Needs Work{% endif %}
+    </div>
+    <!-- Readiness meter -->
+    <div class="readiness-bar-wrap mt-2">
+      <div class="readiness-bar" style="width:{{ score }}%"></div>
+    </div>
+  </div>
+  <div class="sb-right">
+    <div class="sb-stat"><i class="fa-solid fa-graduation-cap"></i> CGPA: {{ inputs.cgpa }}</div>
+    <div class="sb-stat"><i class="fa-solid fa-code"></i> Coding: {{ inputs.coding }}</div>
+    <div class="sb-stat"><i class="fa-solid fa-comments"></i> Comm: {{ inputs.comm }}</div>
+    <div class="sb-stat"><i class="fa-solid fa-briefcase"></i> Internships: {{ inputs.internships }}</div>
+    <div class="sb-stat"><i class="fa-solid fa-diagram-project"></i> Projects: {{ inputs.projects }}</div>
+    <div class="sb-stat"><i class="fa-solid fa-certificate"></i> Certs: {{ inputs.certs }}</div>
+  </div>
+</div>
+
+<!-- Weaknesses / Why section -->
+{% if weaknesses %}
+<div class="card mt-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-triangle-exclamation"></i> Profile Weaknesses & Improvement Areas</h3>
+  </div>
+  <div class="card-body">
+    <div class="weakness-grid">
+      {% for w in weaknesses %}
+      <div class="weakness-card sev-{{ w.severity }}">
+        <div class="wc-header">
+          <i class="fa-solid {% if w.severity=='high' %}fa-circle-xmark{% elif w.severity=='medium' %}fa-circle-exclamation{% else %}fa-circle-info{% endif %}"></i>
+          <span class="wc-factor">{{ w.factor }}</span>
+          <span class="wc-badge sev-badge-{{ w.severity }}">{{ w.severity|title }}</span>
+        </div>
+        <div class="wc-msg">{{ w.msg }}</div>
+        <div class="wc-target"><i class="fa-solid fa-bullseye"></i> Target: <strong>{{ w.target }}</strong> &nbsp;|&nbsp; Current: <strong>{{ w.value }}</strong></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Top ML Predictions -->
+<div class="card mt-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-ranking-star"></i> Top Company Predictions (ML)</h3>
+    <span class="badge-info">Confidence scores from Gradient Boosting model</span>
+  </div>
+  <div class="card-body">
+    <div class="results-grid">
+      {% for r in results %}
+        <div class="result-card {% if loop.first %}result-top{% endif %}">
+          {% if loop.first %}<div class="rc-crown"><i class="fa-solid fa-crown"></i> Top Pick</div>{% endif %}
+          <div class="rc-rank">#{{ loop.index }}</div>
+          <div class="rc-company">{{ r.company }}</div>
+          <div class="rc-bar-wrap">
+            <div class="rc-bar" style="width:{{ [r.probability*3,100]|min }}%"></div>
+          </div>
+          <div class="rc-pct">{{ r.probability }}%</div>
+        </div>
+      {% endfor %}
+    </div>
+    <canvas id="probChart" height="60"></canvas>
+  </div>
+</div>
+
+<!-- Eligible companies -->
+<div class="card mt-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-check-circle"></i> Eligible Companies</h3>
+    <span class="badge-count">{{ eligible|length }} companies</span>
+  </div>
+  <div class="card-body">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Company</th><th>Category</th><th>Role</th><th>Package</th><th>Difficulty</th><th>Min CGPA</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in eligible %}
+            <tr>
+              <td><strong>{{ c.company }}</strong></td>
+              <td><span class="tag">{{ c.category }}</span></td>
+              <td>{{ c.role }}</td>
+              <td class="pkg-cell">{{ c.package }}</td>
+              <td><span class="diff-badge diff-{{ c.difficulty|lower|replace(' ','') }}">{{ c.difficulty }}</span></td>
+              <td>{{ c.min_cgpa }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CTA row -->
+<div class="cta-row mt-4">
+  <a href="{{ url_for('skill_gap') }}" class="btn btn-primary">
+    <i class="fa-solid fa-chart-simple"></i> Skill Gap Analysis
+  </a>
+  <a href="{{ url_for('roadmap') }}" class="btn btn-primary">
+    <i class="fa-solid fa-road"></i> Career Roadmap
+  </a>
+  <a href="{{ url_for('interview_prep') }}" class="btn btn-outline">
+    <i class="fa-solid fa-person-chalkboard"></i> Interview Prep
+  </a>
+  <a href="{{ url_for('analysis') }}" class="btn btn-outline">
+    <i class="fa-solid fa-chart-bar"></i> Analytics
+  </a>
+  <a href="{{ url_for('resume') }}" class="btn btn-outline">
+    <i class="fa-solid fa-file-arrow-up"></i> Resume ATS
+  </a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const labels = {{ results|map(attribute='company')|list|tojson }};
+const data   = {{ results|map(attribute='probability')|list|tojson }};
+const colors = ['#6366f1','#3b82f6','#22c55e','#f59e0b','#ec4899'];
+new Chart(document.getElementById('probChart'), {
+  type: 'bar',
+  data: { labels, datasets: [{ label: 'Probability %', data, backgroundColor: colors, borderRadius: 6, borderSkipped: false }] },
+  options: {
+    responsive: true,
+    plugins: { legend:{display:false}, tooltip:{ callbacks:{ label: c=>`${c.parsed.y}%` } } },
+    scales: {
+      x: { grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#94a3b8'} },
+      y: { grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#94a3b8', callback: v=>v+'%'}, max:100 }
+    }
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block page_title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-microchip"></i> Powered by Gradient Boosting ML</div>
+    <h1 class="hero-title">Predict Your <span class="gradient-text">Placement</span> with AI</h1>
+    <p class="hero-desc">
+      PlaceIQ analyses your academic profile using a trained machine-learning model
+      to predict top companies, eligibility, and your placement readiness score.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Start Prediction
+      </a>
+      <a href="{{ url_for('analysis') }}" class="btn btn-outline btn-lg">
+        <i class="fa-solid fa-chart-bar"></i> View Analytics
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill"><i class="fa-solid fa-users"></i> 300+ Student Records</div>
+      <div class="stat-pill"><i class="fa-solid fa-building"></i> 46 Companies</div>
+      <div class="stat-pill"><i class="fa-solid fa-brain"></i> GBC Model</div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="float-card card-1">
+      <i class="fa-solid fa-trophy"></i>
+      <div>
+        <div class="fc-label">Top Pick</div>
+        <div class="fc-value">Capgemini</div>
+      </div>
+    </div>
+    <div class="hero-circle">
+      <div class="hc-ring hc-ring-1"></div>
+      <div class="hc-ring hc-ring-2"></div>
+      <div class="hc-center"><i class="fa-solid fa-brain"></i></div>
+    </div>
+    <div class="float-card card-2">
+      <i class="fa-solid fa-gauge-high"></i>
+      <div>
+        <div class="fc-label">Readiness Score</div>
+        <div class="fc-value">87.4 / 100</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features -->
+<section class="features-section">
+  <h2 class="section-title">Everything You Need</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feat-icon" style="background:var(--purple-glow)"><i class="fa-solid fa-user-circle"></i></div>
+      <h3>Student Profile</h3>
+      <p>Store your academic details, skills, and contact info in one place.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:var(--blue-glow)"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <h3>ML Prediction</h3>
+      <p>Gradient Boosting model trained on real placement data predicts your top companies.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:var(--green-glow)"><i class="fa-solid fa-chart-pie"></i></div>
+      <h3>Deep Analytics</h3>
+      <p>Interactive charts on company distribution, CGPA trends, and salary packages.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:var(--orange-glow)"><i class="fa-solid fa-building-columns"></i></div>
+      <h3>Company Explorer</h3>
+      <p>Browse 46 companies with roles, packages, difficulty, and required skills.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:var(--pink-glow)"><i class="fa-solid fa-file-arrow-up"></i></div>
+      <h3>Resume Upload</h3>
+      <p>Drag-and-drop your resume (PDF/DOC) and attach it to your profile.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:var(--teal-glow)"><i class="fa-solid fa-gauge-high"></i></div>
+      <h3>Readiness Score</h3>
+      <p>Get a composite 0-100 score reflecting your overall placement readiness.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

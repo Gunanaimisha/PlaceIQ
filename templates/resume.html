@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}Resume{% endblock %}
+{% block page_title %}Resume Upload{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Resume Upload</h2>
+    <p class="sub">Upload your resume (PDF, DOC, DOCX)</p>
+  </div>
+</div>
+
+<div class="resume-layout">
+
+  <!-- Upload card -->
+  <div class="card">
+    <div class="card-header"><h3><i class="fa-solid fa-file-arrow-up"></i> Upload Resume</h3></div>
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('resume') }}" enctype="multipart/form-data" id="resumeForm">
+        <div class="drop-zone" id="dropZone"
+             ondragover="handleDragOver(event)"
+             ondragleave="handleDragLeave(event)"
+             ondrop="handleDrop(event)"
+             onclick="document.getElementById('fileInput').click()">
+          <div class="dz-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <div class="dz-title">Drag &amp; Drop your resume here</div>
+          <div class="dz-sub">or click to browse</div>
+          <div class="dz-formats">PDF &bull; DOC &bull; DOCX</div>
+          <div class="dz-preview" id="dzPreview"></div>
+          <input type="file" name="resume" id="fileInput" accept=".pdf,.doc,.docx"
+                 style="display:none" onchange="handleFileSelect(this)">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-full mt-4" id="uploadBtn" disabled>
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Resume
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Current resume & checklist -->
+  <div class="resume-side">
+    {% if profile.get('resume') %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>
+                <i class="fa-solid fa-file-check"></i>
+                Current Resume
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="resume-preview">
+                <div class="rp-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+
+                <div class="rp-info">
+                    <div class="rp-name">
+                        {{ profile.get('resume_original','resume.pdf') }}
+                    </div>
+
+                    <div class="rp-status">
+                        <i class="fa-solid fa-circle-check"
+                          style="color:#22c55e"></i>
+                        Uploaded
+                    </div>
+                </div>
+            </div>
+
+            <form action="{{ url_for('delete_resume') }}"
+                  method="POST"
+                  style="margin-top:15px;">
+
+                <button type="submit"
+                        class="btn btn-danger btn-full"
+                        onclick="return confirm('Delete uploaded resume?')">
+
+                    <i class="fa-solid fa-trash"></i>
+                    Delete Resume
+
+                </button>
+            </form>
+
+        </div>
+    </div>
+    {% endif %}
+
+    {% if profile.get('resume') %}
+<div class="card">
+    <div class="card-header">
+        <h3>
+            <i class="fa-solid fa-chart-line"></i>
+            Resume Analyzer
+        </h3>
+    </div>
+
+    <div class="card-body text-center">
+
+        <div style="font-size:60px;color:#6366f1;margin-bottom:15px;">
+            <i class="fa-solid fa-file-circle-check"></i>
+        </div>
+
+        <p style="color:#94a3b8;margin-bottom:20px;">
+            Analyze your resume for ATS score,
+            major drawbacks and improvement suggestions.
+        </p>
+
+        <a href="{{ url_for('resume_analysis') }}"
+           class="btn btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Analyze Resume
+        </a>
+
+    </div>
+</div>
+{% endif %}
+
+    <div class="card">
+      <div class="card-header"><h3><i class="fa-solid fa-list-check"></i> Resume Checklist</h3></div>
+      <div class="card-body">
+        <div class="checklist">
+          <div class="cl-item">
+            <i class="fa-solid fa-check-circle" style="color:#22c55e"></i>
+            <span>Keep it to 1 page</span>
+          </div>
+          <div class="cl-item">
+            <i class="fa-solid fa-check-circle" style="color:#22c55e"></i>
+            <span>Include CGPA prominently</span>
+          </div>
+          <div class="cl-item">
+            <i class="fa-solid fa-check-circle" style="color:#22c55e"></i>
+            <span>List relevant projects with links</span>
+          </div>
+          <div class="cl-item">
+            <i class="fa-solid fa-check-circle" style="color:#22c55e"></i>
+            <span>Mention internships with impact</span>
+          </div>
+          <div class="cl-item">
+            <i class="fa-solid fa-check-circle" style="color:#22c55e"></i>
+            <span>Add certifications section</span>
+          </div>
+          <div class="cl-item">
+            <i class="fa-solid fa-check-circle" style="color:#22c55e"></i>
+            <span>Use action verbs (built, designed, led)</span>
+          </div>
+          <div class="cl-item">
+            <i class="fa-solid fa-check-circle" style="color:#22c55e"></i>
+            <span>Add GitHub &amp; LinkedIn URLs</span>
+          </div>
+          <div class="cl-item">
+            <i class="fa-solid fa-check-circle" style="color:#22c55e"></i>
+            <span>Quantify achievements where possible</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+const dropZone = document.getElementById('dropZone');
+const uploadBtn = document.getElementById('uploadBtn');
+const dzPreview = document.getElementById('dzPreview');
+
+function setFile(file){
+  if(!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  if(!['pdf','doc','docx'].includes(ext)){
+    alert('Invalid file type. Please upload PDF, DOC, or DOCX.'); return;
+  }
+  dzPreview.innerHTML = `<div class="dz-file-pill"><i class="fa-solid fa-file-pdf"></i>${file.name}</div>`;
+  uploadBtn.disabled = false;
+  dropZone.classList.add('dz-has-file');
+}
+
+function handleDragOver(e){ e.preventDefault(); dropZone.classList.add('dz-drag'); }
+function handleDragLeave(e){ dropZone.classList.remove('dz-drag'); }
+function handleDrop(e){
+  e.preventDefault(); dropZone.classList.remove('dz-drag');
+  const file = e.dataTransfer.files[0];
+  if(file){ document.getElementById('fileInput').files = e.dataTransfer.files; setFile(file); }
+}
+function handleFileSelect(input){ if(input.files[0]) setFile(input.files[0]); }
+</script>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Skill Gap Analysis{% endblock %}
+{% block page_title %}Skill Gap Analysis{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Skill Gap Analysis</h2>
+    <p class="sub">Compare your skills against industry requirements</p>
+  </div>
+</div>
+
+<!-- Role selector -->
+<div class="card mb-4">
+  <div class="card-body" style="padding:1rem 1.5rem;">
+    <form method="GET" action="{{ url_for('skill_gap') }}" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <label style="color:#94a3b8;font-size:.9rem;">Target Role:</label>
+      <select name="role" onchange="this.form.submit()" class="form-select" style="max-width:280px;">
+        {% for role in industry_skills.keys() %}
+          <option value="{{ role }}" {% if role == target_role %}selected{% endif %}>{{ role }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+</div>
+
+<!-- Skill match overview -->
+<div class="stats-row mb-4">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(34,197,94,0.15);color:#22c55e;"><i class="fa-solid fa-check"></i></div>
+    <div class="stat-val">{{ gap.present|length }}</div>
+    <div class="stat-label">Skills You Have</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(239,68,68,0.15);color:#ef4444;"><i class="fa-solid fa-xmark"></i></div>
+    <div class="stat-val">{{ gap.missing|length }}</div>
+    <div class="stat-label">Skills to Learn</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(99,102,241,0.15);color:#6366f1;"><i class="fa-solid fa-percent"></i></div>
+    <div class="stat-val">{{ gap.match_pct }}%</div>
+    <div class="stat-label">Skill Match</div>
+  </div>
+</div>
+
+<!-- Visual skill gap -->
+<div class="card mb-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-chart-simple"></i> Skills for {{ target_role }}</h3>
+  </div>
+  <div class="card-body">
+    <div class="skill-gap-visual">
+      {% for skill in industry_skills[target_role] %}
+        {% set has_skill = skill in gap.present %}
+        <div class="sgv-item {% if has_skill %}sgv-have{% else %}sgv-miss{% endif %}">
+          <i class="fa-solid {% if has_skill %}fa-circle-check{% else %}fa-circle-xmark{% endif %}"></i>
+          {{ skill }}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="match-bar-container mt-3">
+      <div style="color:#94a3b8;font-size:.85rem;margin-bottom:.4rem;">Overall Match: {{ gap.match_pct }}%</div>
+      <div class="match-bar-bg">
+        <div class="match-bar-fill" style="width:{{ gap.match_pct }}%;background:{% if gap.match_pct>=70 %}#22c55e{% elif gap.match_pct>=40 %}#f59e0b{% else %}#ef4444{% endif %};"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if gap.missing %}
+<div class="card mb-4">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-graduation-cap"></i> Skills to Learn for {{ target_role }}</h3>
+  </div>
+  <div class="card-body">
+    <div class="missing-skills-grid">
+      {% for skill in gap.missing %}
+      <div class="missing-skill-card">
+        <div class="ms-icon"><i class="fa-solid fa-book-open"></i></div>
+        <div class="ms-name">{{ skill }}</div>
+        <a href="https://www.google.com/search?q=learn+{{ skill|urlencode }}+for+beginners" target="_blank" class="ms-learn">Learn →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- All roles overview -->
+<div class="card">
+  <div class="card-header">
+    <h3><i class="fa-solid fa-list-check"></i> Career Role Eligibility</h3>
+  </div>
+  <div class="card-body">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Role</th><th>Eligible</th><th>Skill Match</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for r in roles %}
+          <tr>
+            <td><strong>{{ r.role }}</strong></td>
+            <td>
+              {% if r.eligible %}
+                <span class="diff-badge diff-easy"><i class="fa-solid fa-check"></i> Yes</span>
+              {% else %}
+                <span class="diff-badge diff-hard"><i class="fa-solid fa-xmark"></i> No</span>
+              {% endif %}
+            </td>
+            <td>
+              <div style="display:flex;align-items:center;gap:.5rem;">
+                <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:{{ r.skill_match }}%;background:{% if r.skill_match>=70 %}#22c55e{% elif r.skill_match>=40 %}#f59e0b{% else %}#ef4444{% endif %};"></div></div>
+                <span style="color:#94a3b8;font-size:.85rem;">{{ r.skill_match }}%</span>
+              </div>
+            </td>
+            <td><a href="{{ url_for('skill_gap', role=r.role) }}" class="btn btn-outline btn-sm">Analyse</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="cta-row mt-4">
+  <a href="{{ url_for('roadmap', role=target_role) }}" class="btn btn-primary">
+    <i class="fa-solid fa-road"></i> Generate Roadmap for {{ target_role }}
+  </a>
+  <a href="{{ url_for('interview_prep') }}" class="btn btn-outline">
+    <i class="fa-solid fa-person-chalkboard"></i> Interview Prep
+  </a>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+﻿Company,Company Category,Fresher Role Name,Hiring Track,Minimum CGPA,Core Skills,Preferred Skills,Package Range,Hiring Difficulty,Interview Rounds,Source Confidence
+TCS,Service,Assistant System Engineer,Ninja,6.0,"Java, SQL, OOPs","Cloud, React",3.5-4 LPA,Easy,"Aptitude, Technical, HR",High
+TCS,Service,Software Engineer,Digital,7.0,"DSA, Java, Python","DevOps, Full Stack",7-8 LPA,Medium,"Coding, Technical, HR",High
+TCS,Service,Prime Software Engineer,Prime,7.5+,"Advanced DSA, System Design","AI/ML, Cloud",9-12 LPA,Hard,"Coding, Technical, Managerial, HR",High
+Infosys,Service,Systems Engineer,SE,6.0,"Java, DBMS, SQL","Cloud, APIs",3.6-5 LPA,Easy,"Aptitude, Technical, HR",High
+Infosys,Service,Digital Specialist Engineer,DSE,6.5+,"DSA, Java, Python","React, AWS",6-8 LPA,Medium,"Coding, Technical, HR",High
+Infosys,Service,Specialist Programmer,SP,7.0+,Competitive Coding,System Design,9-13 LPA,Hard,"Coding, Technical, HR",High
+Wipro,Service,Project Engineer,Standard,6.0,"Java, Python, SQL","Linux, Cloud",3.5-5 LPA,Easy,"Aptitude, Technical, HR",High
+Accenture,Consulting,Associate Software Engineer,ASE,6.0,"Java, SQL, OOPs","Cloud, APIs",4.5-6.5 LPA,Medium,"Coding, Technical, HR",High
+Capgemini,Service,Analyst,Exceller,6.0,"Java, DBMS",Web Development,4-7.5 LPA,Medium,"Coding, Technical, HR",High
+Cognizant,Service,Programmer Analyst,GenC,6.0,"Java, SQL","Testing, Git",4-5 LPA,Easy,"Aptitude, Technical, HR",High
+Cognizant,Service,Full Stack Engineer,GenC Next,7.0,"MERN, DSA",Cloud,6.5-7 LPA,Medium,"Coding, Technical, HR",High
+IBM,Product,Associate System Engineer,Campus,6.5,"Python, Linux, Cloud",AI/ML,4.5-8 LPA,Medium,"Coding, Technical, HR",High
+Cisco,Product,Software Engineer,Campus,7.0+,"Networks, Python",Security,10-25 LPA,Hard,"Coding, Technical, HR",High
+Amazon,Product,Software Development Engineer,SDE-1,7.5+,"Strong DSA, Java/C++",System Design,12-45 LPA,Hard,"OA, Coding, HR",High
+Amazon (DE),Product,Device Associate,QA/Testing,6.0,"Testing, Analytical Skills",Automation,4-7 LPA,Easy,"Aptitude, Technical, HR",Medium
+Amdocs,Product,Software Support Engineer,Campus,6.0,"Java, Linux, SQL",Debugging,5-10 LPA,Medium,"Coding, Technical, HR",High
+Atos Syntel,Service,Systems Engineer,Campus,6.0,"Java, SQL, OOPs",Testing,3.5-7 LPA,Easy,"Aptitude, Technical, HR",Medium
+CSS Corp,Service,Cloud Support Associate,Campus,6.0,"Networking, Linux",Troubleshooting,3-6 LPA,Easy,"Technical, HR",Medium
+CONDUENT,Service,Support Engineer,Campus,6.0,"SQL, Java Basics",Communication,3-6 LPA,Easy,"Aptitude, HR",Medium
+EPAM,Product,Software Engineer,Campus,6.5+,"Java, APIs","React, AWS",6-18 LPA,Medium,"Coding, Technical, HR",High
+Efftronics,Embedded,Embedded Engineer,Campus,6.5,"C/C++, Embedded Systems",IoT,4-9 LPA,Medium,"Technical, HR",Medium
+FactSet,Product,Software Engineer,Graduate Program,7.0+,"Python, SQL, DSA",Finance Knowledge,10-20 LPA,Hard,"Coding, Technical, HR",High
+Genpact,Service,Data Analyst,Campus,6.0,"SQL, Excel, Python",Visualization,4-8 LPA,Easy,"Aptitude, Technical, HR",Medium
+HCL,Service,Graduate Engineer Trainee,GET,6.0,"Java, DBMS",Linux,3-7 LPA,Easy,"Technical, HR",Medium
+Hexaware,Service,Graduate Engineer Trainee,GET,6.0,"Java, Python",Cloud,3.5-8 LPA,Easy,"Aptitude, Technical, HR",Medium
+KPIT,Embedded,Embedded Software Engineer,Automotive,6.5+,"C/C++, Embedded",AUTOSAR,6-15 LPA,Hard,"Coding, Technical, HR",High
+Legato,Healthcare IT,Associate Software Engineer,Campus,6.0,"Java, APIs",Testing,4-7 LPA,Medium,"Technical, HR",Medium
+Mindtree,Service,Software Engineer,Campus,6.0,"Java, Cloud, DSA",DevOps,4-9 LPA,Medium,"Coding, Technical, HR",Medium
+Poornam Info Vision,Service,Software Developer,Campus,6.0,"Java, SQL",Web Development,3-5 LPA,Easy,"Technical, HR",Low
+Rossells,Service,IT Support Engineer,Campus,6.0,"Networking, Linux",Communication,3-5 LPA,Easy,"Technical, HR",Low
+Savantis,Consulting,Salesforce Developer,Campus,6.5,"Salesforce, JavaScript",Cloud,5-12 LPA,Medium,"Technical, HR",Medium
+Seamless,Product,Web Developer,Campus,6.0,"React, Node.js",MongoDB,4-10 LPA,Medium,"Coding, Technical, HR",Medium
+Showtime,Service,Junior Software Engineer,Campus,6.0,Programming Fundamentals,SQL,3-6 LPA,Easy,"Technical, HR",Low
+Tech Mahindra,Service,Associate Software Engineer,Campus,6.0,"Java, Networking",Cloud,3-7 LPA,Easy,"Aptitude, Technical, HR",Medium
+TollPlus,Product,Backend Developer,Campus,6.5+,"Java, Spring Boot",APIs,6-14 LPA,Medium,"Coding, Technical, HR",High
+UWorld,Product,Software Developer,Campus,7.0+,"Java, DSA",Spring Boot,8-18 LPA,Hard,"Coding, Technical, HR",High
+Value Labs,Product,Full Stack Developer,Campus,6.5,MERN Stack,"Linux, Git",4-10 LPA,Medium,"Coding, Technical, HR",Medium
+Virtusa,Service,Associate Engineer,Campus,6.0,"Java, Spring Boot",APIs,4-9 LPA,Medium,"Coding, Technical, HR",Medium
+Xoriant,Product,Backend Developer,Campus,6.5,"Java, Cloud",APIs,5-12 LPA,Medium,"Coding, Technical, HR",Medium
+ZenQ,Service,QA Engineer,Campus,6.0,"Selenium, Java",SQL,3-7 LPA,Easy,"Testing, HR",Medium
+upGrad,EdTech,Software Engineer,Campus,6.5,"Python, SQL",Data Analysis,5-10 LPA,Medium,"Coding, Technical, HR",Medium
+CodeTantra,EdTech,Software Developer,Campus,6.0,"JavaScript, SQL",Python,3-6 LPA,Easy,"Technical, HR",Low
+AptOnline,EdTech,Web Developer,Campus,6.0,"HTML, CSS, JavaScript",Python,3-5 LPA,Easy,"Technical, HR",Low
+EDGE,Service,Technical Associate,Campus,6.0,Programming Basics,Networking,3-5 LPA,Easy,"Technical, HR",Low
+VECTOR TECHNICS,Embedded,Embedded Engineer,Campus,6.5,"C/C++, Embedded",Electronics,4-8 LPA,Medium,"Technical, HR",Low
+THEINFORMATICA,Service,Software Associate,Campus,6.0,"Java, SQL",Web Development,3-6 LPA,Easy,"Technical, HR",Low
